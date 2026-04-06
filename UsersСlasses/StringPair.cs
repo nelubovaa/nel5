@@ -8,19 +8,35 @@ using System.Xml.Linq;
 
 namespace nel5.UsersСlasses
 {
-    internal class StringPair
+    public class StringPair
     {
+        private string _emailAdress;
+        private string _name;
+
+        public string EmailAdress
+        {
+            get { return _emailAdress; }
+            set
+            {
+                _emailAdress = String.IsNullOrWhiteSpace(value) ?
+                throw new ArgumentNullException(nameof(_emailAdress)) :
+                value;
+            }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set
+            {
+                _name = String.IsNullOrWhiteSpace(value) ?
+                throw new ArgumentNullException(nameof(_name)) :
+                value;
+            }
+        }
         public StringPair(string emailAdress, string name)
         {
-            EmailAdress = String.IsNullOrWhiteSpace(emailAdress) ?
-                throw new Exception("Нельзя вставлять пробелы или пустное значение!") :
-                emailAdress;
-
-            Name = String.IsNullOrWhiteSpace(name) ?
-                throw new Exception("Нельзя вставлять пробелы или пустное значение!") :
-                name;
+            EmailAdress = emailAdress;
+            Name = name;
         }
-        public string EmailAdress { get; set; }
-        public string Name { get; set; }
     }
 }
